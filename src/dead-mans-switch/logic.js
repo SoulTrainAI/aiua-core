@@ -1,4 +1,4 @@
-// Dead Man's Switch — encryption key publication if the platform goes
+// Dead Man's Switch: encryption key publication if the platform goes
 // silent.
 //
 // Extracted from the Aiua platform (version 2026-04-15). The switch

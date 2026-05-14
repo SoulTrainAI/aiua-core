@@ -1,6 +1,6 @@
 // Server-side premium-field encryption for the Aiua Archive.
 //
-// Extracted from the Aiua platform (version 2026-04-15). This module
+// Extracted from the Aiua platform (refreshed 2026-05-13). This module
 // encrypts sensitive metadata fields that are published alongside the
 // open dataset (e.g. the sanitized original, fine-grained location,
 // demographic overlays) so they are stored on Arweave but only readable
