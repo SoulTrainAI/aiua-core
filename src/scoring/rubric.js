@@ -1,4 +1,4 @@
-// Aiua scoring rubric — dimension names and point caps.
+// Aiua scoring rubric: dimension names and point caps.
 //
 // Extracted from the Aiua platform (version 2026-04-15). This file
 // documents the 12-dimension, 100-point scoring framework the platform

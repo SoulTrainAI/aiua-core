@@ -19,7 +19,7 @@ Arweave for durability (see `docs/anchoring.md`).
 
 ## Versioning
 
-`DATASET_VERSION = '3.0.0'` — this is the 100-point rubric with
+`DATASET_VERSION = '3.0.0'`. This is the 100-point rubric with
 dimension caps `8/8/8/8/8 | 6/6 | 6/6/4 | 16/16` and a qualifying
 threshold of 50.
 

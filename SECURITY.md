@@ -5,7 +5,7 @@
 If you discover a security vulnerability in Aiua, please report it
 responsibly:
 
-- Email: **ansible@aiua.earth**
+- Email: **aiua.earth@proton.me**
 - Subject line: `[SECURITY] Brief description`
 
 Please do not open public issues for security vulnerabilities. We will
@@ -23,6 +23,7 @@ authentication), please also report to the email above.
 In-scope targets:
 
 - Encryption primitives under `src/encryption/`
+- Sanitization code and prompt under `src/sanitization/`
 - Merkle tree construction and anchoring logic under `src/anchoring/`
 - Dead Man's Switch state machine under `src/dead-mans-switch/`
 - Dataset field handling and premium-field decryption under
@@ -33,7 +34,7 @@ Out of scope:
 - Any vulnerability that relies on access to a user's account credentials
   or a developer's deployment credentials.
 - Issues in third-party services (Supabase, Railway, Cloudflare, Brevo,
-  Anthropic, ElevenLabs, Stripe) unless exploitable via Aiua's code.
+  Anthropic, OpenAI, Stripe) unless exploitable via Aiua's code.
 
 ## Encryption
 

@@ -71,7 +71,7 @@ the actual model inference. The `estimateCO2Grams(costCents)` helper
 in constants.js returns grams.
 
 Every $5 donation plants one tree through Digital Humani. A typical
-tropical sapling sequesters 10–25 kg of CO2 per year depending on
+tropical sapling sequesters 10 to 25 kg of CO2 per year depending on
 species and climate. One tree offsets more than the lifetime AI
 footprint of ~50 heavy users at current rates, which is why the
 platform is net carbon-negative from day one.
@@ -90,7 +90,7 @@ far more than that annually.
 
 Sage tier (5,000+ points) and above can opt into Claude Sonnet for
 reflection, Go Deeper, and advisor. This increases the tracked cost
-on those interactions by 5× because Sonnet is ~5–8× more expensive
+on those interactions by 5x because Sonnet is approximately 5x to 8x more expensive
 per token than Haiku. The scoring model does not change.
 
 Premium users who want to keep their balance healthy typically

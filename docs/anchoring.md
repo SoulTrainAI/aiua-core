@@ -66,7 +66,7 @@ is misrepresenting the dataset. Open a security issue (see
 
 ## Why biweekly instead of real-time
 
-Real-time anchoring would make the grace period impossible — a user
+Real-time anchoring would make the grace period impossible. A user
 couldn't remove content after submission without already-anchored
 rows becoming orphan references. Two weeks is long enough to batch
 many contributions into one transaction (keeping Cardano costs

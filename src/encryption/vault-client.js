@@ -1,10 +1,10 @@
-// Aiua Vault — client-side journal encryption.
+// Aiua Vault: client-side journal encryption.
 //
-// Extracted from the Aiua platform (version 2026-04-15). Runs in the user's
-// browser using the Web Crypto API. The passphrase never leaves the tab:
-// we derive a key from (email + passphrase + salt), encrypt with
-// AES-256-GCM, and send only ciphertext + iv to the server. Plaintext is
-// never persisted server-side.
+// Extracted from the Aiua platform (refreshed 2026-05-13). Runs in the
+// user's browser using the Web Crypto API. The passphrase never leaves
+// the tab: we derive a key from (email + passphrase + salt), encrypt
+// with AES-256-GCM, and send only ciphertext + iv to the server.
+// Plaintext is never persisted server-side.
 //
 // Key derivation:  PBKDF2-SHA256, 600,000 iterations (OWASP 2023 minimum).
 // Salt:            32 random bytes per account, stored server-side.
@@ -12,6 +12,14 @@
 // Integrity check: a known plaintext ("vault-test-ok") is encrypted at
 //                  setup and decrypted on unlock; if the result matches,
 //                  the passphrase is correct.
+//
+// Extractable keys: the derived AES key is marked extractable so the
+// vault session layer can export the raw bytes into sessionStorage.
+// Persisting the exported key hex is strictly safer than persisting the
+// passphrase: an XSS that steals sessionStorage only loses the current
+// browser session, not permanent brute-force access. The platform's
+// vault session module uses this to keep the user unlocked across
+// page navigations without re-prompting.
 
 const TEST_STRING = 'vault-test-ok';
 const PBKDF2_ITERATIONS = 600000;
@@ -22,7 +30,7 @@ function assertBrowser() {
   }
 }
 
-/** ArrayBuffer / Uint8Array -> base64 */
+/** ArrayBuffer / Uint8Array becomes base64 */
 function bufferToBase64(buffer) {
   const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
   let binary = '';
@@ -30,7 +38,7 @@ function bufferToBase64(buffer) {
   return btoa(binary);
 }
 
-/** base64 -> Uint8Array */
+/** base64 becomes Uint8Array */
 function base64ToBuffer(base64) {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
@@ -39,7 +47,10 @@ function base64ToBuffer(base64) {
 }
 
 /**
- * Derive an AES-256-GCM key from (email, passphrase, salt).
+ * Derive an AES-256-GCM key from (email, passphrase, salt). The key
+ * is marked extractable so callers can serialize it for sessionStorage
+ * persistence via exportKeyHex.
+ *
  * @param {string} email
  * @param {string} passphrase
  * @param {string} saltBase64 server-stored salt
@@ -60,9 +71,48 @@ export async function deriveKey(email, passphrase, saltBase64) {
     { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
     keyMaterial,
     { name: 'AES-GCM', length: 256 },
-    false,
+    true, // extractable, required for session-persistence via exportKey
     ['encrypt', 'decrypt'],
   );
+}
+
+/**
+ * Export the derived key as a 64-character hex string. Used by the
+ * platform's vault session module to persist the unlocked key in
+ * sessionStorage across navigations. See the header comment for the
+ * security rationale.
+ */
+export async function exportKeyHex(key) {
+  assertBrowser();
+  const raw = await crypto.subtle.exportKey('raw', key);
+  const bytes = new Uint8Array(raw);
+  let hex = '';
+  for (let i = 0; i < bytes.length; i++) {
+    hex += bytes[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+/**
+ * Re-import a previously exported key from its hex serialization.
+ * Returns null if the input is malformed, otherwise a CryptoKey usable
+ * for encrypt/decrypt. The returned key is also extractable so it can
+ * be re-serialized.
+ */
+export async function importKeyHex(hex) {
+  assertBrowser();
+  if (typeof hex !== 'string' || hex.length !== 64 || !/^[0-9a-f]+$/i.test(hex)) {
+    return null;
+  }
+  const bytes = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) {
+    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  try {
+    return await crypto.subtle.importKey(
+      'raw', bytes, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt'],
+    );
+  } catch { return null; }
 }
 
 /** Generate a new base64-encoded 32-byte salt. */

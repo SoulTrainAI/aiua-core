@@ -1,4 +1,4 @@
-// Aiua Archive dataset schema — machine-readable field list.
+// Aiua Archive dataset schema: machine-readable field list.
 //
 // Extracted from the Aiua platform (version 2026-04-15). Each published
 // contribution row in the JSONL export conforms to this schema.
